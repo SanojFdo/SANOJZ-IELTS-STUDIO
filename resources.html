@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resources & Instructor Vault — Sanojz IELTS Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: "class" };</script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data-quiz-resources.js"></script>
+  <script src="assets/js/ui.js"></script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+  <div id="app-navbar"></div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-10">
+    <!-- Hero -->
+    <section class="rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-8 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-semibold uppercase tracking-wider">📚 Resource Vault</span>
+        <h1 class="font-display font-extrabold text-2xl sm:text-4xl mt-2">PDFs, Video Lessons &amp; Audio Recordings</h1>
+        <p class="text-slate-300 text-sm mt-1">Print/save instant PDF study guides, watch full video explanations, play IELTS audio tracks, or add your own private class links.</p>
+      </div>
+      <select id="res-skill-filter" class="px-4 py-2.5 rounded-xl bg-white/10 border border-white/25 text-white text-sm font-semibold">
+        <option value="ALL" class="text-slate-900">All 4 Skills</option>
+        <option value="Reading" class="text-slate-900">Reading</option>
+        <option value="Writing" class="text-slate-900">Writing</option>
+        <option value="Listening" class="text-slate-900">Listening</option>
+        <option value="Speaking" class="text-slate-900">Speaking</option>
+      </select>
+    </section>
+
+    <!-- PDF Study Guides -->
+    <section class="space-y-4">
+      <h2 class="font-display font-extrabold text-xl text-slate-900 dark:text-white flex items-center gap-2">
+        <span>📄</span> Printable / Downloadable PDF Cheat Sheets
+      </h2>
+      <div id="pdf-grid" class="grid md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- Video Explanations -->
+    <section class="space-y-4">
+      <h2 class="font-display font-extrabold text-xl text-slate-900 dark:text-white flex items-center gap-2">
+        <span>🎬</span> Full Video Explanations (With Custom YouTube Support)
+      </h2>
+      <div id="video-grid" class="grid md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- Audio Recordings Studio -->
+    <section class="space-y-4">
+      <h2 class="font-display font-extrabold text-xl text-slate-900 dark:text-white flex items-center gap-2">
+        <span>🎧</span> Audio Recordings &amp; Local MP3 Class Player
+      </h2>
+      <div id="audio-grid" class="grid md:grid-cols-3 gap-5"></div>
+
+      <div class="rounded-2xl bg-slate-900 text-white p-5 border border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="text-xs font-bold uppercase text-sky-400">Classroom Audio Deck</div>
+          <div class="text-sm text-slate-200 mt-0.5">Load any MP3 / WAV / M4A listening recording from your computer during live classes:</div>
+        </div>
+        <input type="file" accept="audio/*" id="vault-local-audio-input" class="text-xs text-slate-300" />
+      </div>
+      <audio id="vault-local-audio-player" controls class="hidden w-full"></audio>
+    </section>
+
+    <!-- Instructor Custom Resource Manager -->
+    <section class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">🎓 Instructor Studio Manager</span>
+        <h2 class="font-display font-extrabold text-xl text-slate-900 dark:text-white mt-1">Add Your Own Private Class PDFs, YouTube Links &amp; Audio URLs</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Saved locally in your browser's storage so you can organize extra Google Drive PDFs, unlisted YouTube recordings, or Cambridge audio links.</p>
+      </div>
+
+      <form id="custom-res-form" class="grid sm:grid-cols-4 gap-3">
+        <select id="cr-type" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+          <option value="PDF">PDF Link</option>
+          <option value="YouTube">YouTube Video</option>
+          <option value="Audio">Audio Recording</option>
+        </select>
+        <select id="cr-skill" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+          <option value="Reading">Reading</option>
+          <option value="Writing">Writing</option>
+          <option value="Listening">Listening</option>
+          <option value="Speaking">Speaking</option>
+        </select>
+        <input id="cr-title" type="text" required placeholder="Resource title (e.g. Cambridge 18 Test 1 PDF)"
+          class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+        <input id="cr-url" type="url" required placeholder="https://..."
+          class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+        <button type="submit" class="sm:col-span-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition">
+          + Save Custom Resource to Vault
+        </button>
+      </form>
+
+      <div id="custom-res-list" class="space-y-2"></div>
+    </section>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.IELTSUI.renderNavbar("resources");
+      window.IELTSUI.renderFooter();
+
+      const res = window.IELTS_QUIZ_RESOURCES;
+      const esc = window.IELTSUI.escapeHtml;
+      let skillFilter = "ALL";
+
+      function renderAll() {
+        const bySkill = (arr) => (skillFilter === "ALL" ? arr : arr.filter((x) => x.skill === skillFilter));
+
+        // PDFs
+        document.getElementById("pdf-grid").innerHTML = bySkill(res.pdfs)
+          .map(
+            (p) => `
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">${esc(p.skill)}</span>
+                <span class="text-xs text-slate-500 dark:text-slate-400">${esc(p.level)}</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">${esc(p.title)}</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">${esc(p.summary)}</p>
+            </div>
+            <button data-open-pdf="${esc(p.id)}" class="w-full py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-indigo-600 text-white text-xs font-bold transition">
+              📄 Open Printable PDF / Download Notes
+            </button>
+          </div>`
+          )
+          .join("");
+
+        // Videos
+        document.getElementById("video-grid").innerHTML = bySkill(res.videos)
+          .map(
+            (v) => `
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">${esc(v.skill)}</span>
+                <span class="text-xs text-slate-500 dark:text-slate-400">⏱ ${esc(v.duration)}</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">${esc(v.title)}</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">${esc(v.description)}</p>
+            </div>
+            <button data-open-vid="${esc(v.id)}" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">
+              🎬 Watch Video Explanation
+            </button>
+          </div>`
+          )
+          .join("");
+
+        // Audio
+        document.getElementById("audio-grid").innerHTML = bySkill(res.audioTracks)
+          .map(
+            (a) => `
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300">${esc(a.skill)}</span>
+                <span class="text-xs text-slate-500 dark:text-slate-400">${esc(a.level)} • ${esc(a.duration)}</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">${esc(a.title)}</h3>
+              <details class="mt-2">
+                <summary class="cursor-pointer text-xs font-semibold text-indigo-600 dark:text-indigo-400">View Transcript</summary>
+                <p class="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${esc(a.script)}</p>
+              </details>
+            </div>
+            <button data-audio-btn="${esc(a.id)}" data-play-track="${esc(a.id)}" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
+              ▶ Play Audio
+            </button>
+          </div>`
+          )
+          .join("");
+
+        // Custom Resources
+        const custom = window.IELTSUI.getCustomResources().customItems || [];
+        document.getElementById("custom-res-list").innerHTML = custom.length
+          ? custom
+              .map(
+                (item, idx) => `
+              <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold">${esc(item.type)} • ${esc(item.skill)}</span>
+                  <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-900 dark:text-white hover:text-indigo-600 underline">${esc(item.title)}</a>
+                </div>
+                <button data-del-cr="${idx}" class="text-xs font-semibold text-rose-600 hover:underline">Remove</button>
+              </div>`
+              )
+              .join("")
+          : `<p class="text-xs text-slate-500">No custom instructor links added yet.</p>`;
+
+        // Bind events
+        document.querySelectorAll("[data-open-pdf]").forEach((b) => {
+          b.onclick = () => {
+            const p = res.pdfs.find((x) => x.id === b.dataset.openPdf);
+            if (p) window.IELTSUI.openPdfSheet(p.title, `${p.skill} • ${p.level}`, p.sections);
+          };
+        });
+
+        document.querySelectorAll("[data-open-vid]").forEach((b) => {
+          b.onclick = () => {
+            const v = res.videos.find((x) => x.id === b.dataset.openVid);
+            if (v) {
+              window.IELTSUI.openVideoModal(
+                v.id,
+                { title: v.title, duration: v.duration, youtubeId: v.youtubeId, lessonSummary: v.description },
+                ["Step 1: Review the skill overview & timing.", "Step 2: Apply the step-by-step answering method.", "Step 3: Test yourself with beginner & standard drills."],
+                v.description
+              );
+            }
+          };
+        });
+
+        document.querySelectorAll("[data-play-track]").forEach((b) => {
+          b.onclick = () => {
+            const a = res.audioTracks.find((x) => x.id === b.dataset.playTrack);
+            if (a) window.IELTSUI.playAudioScript(a.id, a.script, b);
+          };
+        });
+
+        document.querySelectorAll("[data-del-cr]").forEach((b) => {
+          b.onclick = () => {
+            const store = window.IELTSUI.getCustomResources();
+            store.customItems.splice(parseInt(b.dataset.delCr, 10), 1);
+            window.IELTSUI.saveCustomResources(store);
+            renderAll();
+          };
+        });
+      }
+
+      document.getElementById("res-skill-filter").onchange = (e) => {
+        skillFilter = e.target.value;
+        renderAll();
+      };
+
+      document.getElementById("vault-local-audio-input").onchange = (e) => {
+        const file = e.target.files && e.target.files[0];
+        const player = document.getElementById("vault-local-audio-player");
+        if (file && player) {
+          player.src = URL.createObjectURL(file);
+          player.classList.remove("hidden");
+          player.play();
+        }
+      };
+
+      document.getElementById("custom-res-form").onsubmit = (e) => {
+        e.preventDefault();
+        const store = window.IELTSUI.getCustomResources();
+        store.customItems.push({
+          type: document.getElementById("cr-type").value,
+          skill: document.getElementById("cr-skill").value,
+          title: document.getElementById("cr-title").value.trim(),
+          url: document.getElementById("cr-url").value.trim()
+        });
+        window.IELTSUI.saveCustomResources(store);
+        e.target.reset();
+        renderAll();
+      };
+
+      renderAll();
+    });
+  </script>
+</body>
+</html>

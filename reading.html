@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reading Mastery — Sanojz IELTS Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: "class" };</script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data-reading.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/skill-renderer.js"></script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+  <div id="app-navbar"></div>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+    <div id="skill-app"></div>
+  </main>
+  <div id="app-footer"></div>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.IELTSUI.renderNavbar("reading");
+      window.IELTSUI.renderFooter();
+      window.IELTSSkillRenderer.initSkillPage(window.IELTS_READING_DATA);
+    });
+  </script>
+</body>
+</html>

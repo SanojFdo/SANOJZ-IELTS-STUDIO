@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Sanojz IELTS Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: "class" };</script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data-reading.js"></script>
+  <script src="assets/js/data-writing.js"></script>
+  <script src="assets/js/data-listening.js"></script>
+  <script src="assets/js/data-speaking.js"></script>
+  <script src="assets/js/data-quiz-resources.js"></script>
+  <script src="assets/js/ui.js"></script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+  <div id="app-navbar"></div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-10">
+    <!-- Hero Section -->
+    <section class="rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-10 shadow-2xl border border-indigo-500/20 relative overflow-hidden">
+      <div class="grid lg:grid-cols-12 gap-8 items-center relative z-10">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold">
+            <span>🎓 Private Instructor & Beginner Mastery Studio</span>
+          </div>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-tight">
+            Master All 4 IELTS Skills &amp; Every Question Type.
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+            Built for both live IELTS classes and complete beginners. Explore step-by-step answering methods, worked examples with highlighted evidence, interactive exercises, video explanations, audio drills, daily quizzes, and printable PDF study sheets.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="reading.html#matching-headings" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/30 transition">
+              Start Reading (Matching Headings) →
+            </a>
+            <a href="daily-quiz.html" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition">
+              ⚡ Today's Daily Quiz
+            </a>
+            <button onclick="IELTSUI.toggleBeginnerMode()" class="px-4 py-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-semibold text-sm transition">
+              🌱 Toggle Beginner Mode
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3" id="dashboard-stats">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Core Skills Grid -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Core Curriculum</span>
+          <h2 class="font-display font-extrabold text-2xl text-slate-900 dark:text-white">4 IELTS Skills — Complete Question-Type Matrix</h2>
+        </div>
+        <span class="text-xs text-slate-500 dark:text-slate-400">Click any skill or jump straight to a specific question type</span>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6" id="skills-grid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Beginner Roadmap + Band Score Calculator -->
+    <section class="grid lg:grid-cols-12 gap-6">
+      <!-- Beginner 5-Step Roadmap -->
+      <div class="lg:col-span-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">🌱 New to IELTS? Start Here</span>
+          <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white mt-1">Beginner-Friendly 5-Step Learning Path</h2>
+        </div>
+        <div class="space-y-3">
+          <a href="listening.html#list-form-note" class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 border border-slate-200 dark:border-slate-700 transition">
+            <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <div class="font-bold text-sm text-slate-900 dark:text-white">Master Easy Listening Points (Part 1 Form Completion)</div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Learn how numbers, dates, and self-correction distractors work to bank 9–10/10 in Part 1.</p>
+            </div>
+          </a>
+          <a href="reading.html#matching-headings" class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 border border-slate-200 dark:border-slate-700 transition">
+            <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <div class="font-bold text-sm text-slate-900 dark:text-white">Learn Reading Scanning &amp; Matching Headings + TFNG</div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Stop translating every word! Use topic sentences, contrast pivots, and synonym matching.</p>
+            </div>
+          </a>
+          <a href="writing.html#t1-line-graph" class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 border border-slate-200 dark:border-slate-700 transition">
+            <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0">3</span>
+            <div>
+              <div class="font-bold text-sm text-slate-900 dark:text-white">Lock In 4-Paragraph Writing Templates (Overview + PEEL)</div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Never lose marks for missing Task 1 Overviews or unclear Task 2 essay positions.</p>
+            </div>
+          </a>
+          <a href="speaking.html#spk-p1-personal" class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 border border-slate-200 dark:border-slate-700 transition">
+            <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0">4</span>
+            <div>
+              <div class="font-bold text-sm text-slate-900 dark:text-white">Speak Naturally with A.R.E. &amp; Record Yourself</div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Use the built-in 1m/2m Cue Card timer and Voice Recorder to fix hesitation.</p>
+            </div>
+          </a>
+          <a href="daily-quiz.html" class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 border border-slate-200 dark:border-slate-700 transition">
+            <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0">5</span>
+            <div>
+              <div class="font-bold text-sm text-slate-900 dark:text-white">Build Your Streak with Daily Quizzes &amp; PDF Cheat Sheets</div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Practice 5 minutes daily to recognize IELTS traps automatically.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Band Score Calculator -->
+      <div class="lg:col-span-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">🧮 Score Tool</span>
+          <h2 class="font-display font-extrabold text-xl text-slate-900 dark:text-white mt-1">IELTS Overall Band Calculator</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Official rounding rule: .25 rounds up to .5; .75 rounds up to next whole band.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Reading (0–9)</label>
+            <input id="calc-r" type="number" min="0" max="9" step="0.5" value="7.0" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Writing (0–9)</label>
+            <input id="calc-w" type="number" min="0" max="9" step="0.5" value="6.5" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Listening (0–9)</label>
+            <input id="calc-l" type="number" min="0" max="9" step="0.5" value="7.5" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Speaking (0–9)</label>
+            <input id="calc-s" type="number" min="0" max="9" step="0.5" value="7.0" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold" />
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-bold uppercase text-indigo-700 dark:text-indigo-300">Overall IELTS Band</div>
+            <div id="calc-raw" class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Average: 7.00</div>
+          </div>
+          <div id="calc-overall" class="font-display font-extrabold text-4xl text-indigo-600 dark:text-indigo-400">7.0</div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 space-y-1">
+          <div><strong>Raw Score Guide (Listening / Academic Reading /40):</strong></div>
+          <div>30–31 = Band 7.0 • 35–36 = Band 8.0 • 39–40 = Band 9.0</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.IELTSUI.renderNavbar("index");
+      window.IELTSUI.renderFooter();
+
+      const skills = [
+        { data: window.IELTS_READING_DATA, href: "reading.html", icon: "📖", color: "emerald" },
+        { data: window.IELTS_WRITING_DATA, href: "writing.html", icon: "✍️", color: "amber" },
+        { data: window.IELTS_LISTENING_DATA, href: "listening.html", icon: "🎧", color: "sky" },
+        { data: window.IELTS_SPEAKING_DATA, href: "speaking.html", icon: "🎙️", color: "rose" }
+      ];
+
+      const allTypes = skills.flatMap((s) => s.data.questionTypes);
+      const prog = window.IELTSUI.getProgress();
+      const masteredCount = allTypes.filter((q) => prog.masteredTypes.includes(q.id)).length;
+
+      document.getElementById("dashboard-stats").innerHTML = `
+        <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4">
+          <div class="text-xs text-slate-300 font-medium">Question Types</div>
+          <div class="font-display font-extrabold text-3xl mt-1">${allTypes.length}</div>
+          <div class="text-[11px] text-emerald-300 mt-1">All 4 skills covered</div>
+        </div>
+        <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4">
+          <div class="text-xs text-slate-300 font-medium">Mastered</div>
+          <div class="font-display font-extrabold text-3xl mt-1">${masteredCount}/${allTypes.length}</div>
+          <div class="text-[11px] text-indigo-200 mt-1">Tracked locally</div>
+        </div>
+        <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4">
+          <div class="text-xs text-slate-300 font-medium">Quiz Streak</div>
+          <div class="font-display font-extrabold text-3xl mt-1">${prog.streak || 0}🔥</div>
+          <div class="text-[11px] text-amber-300 mt-1">Daily practice</div>
+        </div>
+        <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4">
+          <div class="text-xs text-slate-300 font-medium">PDFs &amp; Audio</div>
+          <div class="font-display font-extrabold text-3xl mt-1">${window.IELTS_QUIZ_RESOURCES.pdfs.length + window.IELTS_QUIZ_RESOURCES.audioTracks.length}+</div>
+          <div class="text-[11px] text-sky-300 mt-1">Ready in Vault</div>
+        </div>
+      `;
+
+      document.getElementById("skills-grid").innerHTML = skills
+        .map(({ data, href, icon }) => {
+          const done = data.questionTypes.filter((q) => window.IELTSUI.isMastered(q.id)).length;
+          const chips = data.questionTypes
+            .slice(0, 6)
+            .map(
+              (q) =>
+                `<a href="${href}#${q.id}" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-950 text-xs font-medium text-slate-700 dark:text-slate-300 transition">${window.IELTSUI.escapeHtml(q.name.split("(")[0].trim())}</a>`
+            )
+            .join("");
+          const extra = data.questionTypes.length > 6 ? `<a href="${href}" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-xs font-bold text-indigo-600 dark:text-indigo-300">+${data.questionTypes.length - 6} more</a>` : "";
+
+          return `
+            <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-5">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-3">
+                  <div class="flex items-center gap-3">
+                    <span class="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-2xl">${icon}</span>
+                    <div>
+                      <h3 class="font-display font-extrabold text-xl text-slate-900 dark:text-white">${window.IELTSUI.escapeHtml(data.title)}</h3>
+                      <div class="text-xs text-slate-500 dark:text-slate-400">${window.IELTSUI.escapeHtml(data.overview.duration)}</div>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200">${done}/${data.questionTypes.length}</span>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">${window.IELTSUI.escapeHtml(data.subtitle)}</p>
+                <div class="flex flex-wrap gap-1.5">${chips}${extra}</div>
+              </div>
+              <a href="${href}" class="inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-slate-900 dark:bg-indigo-600 hover:bg-indigo-600 dark:hover:bg-indigo-500 text-white text-sm font-bold transition">
+                Open ${window.IELTSUI.escapeHtml(data.title)} →
+              </a>
+            </div>
+          `;
+        })
+        .join("");
+
+      // Band Calculator
+      function recalcBand() {
+        const vals = ["calc-r", "calc-w", "calc-l", "calc-s"].map((id) => {
+          const v = parseFloat(document.getElementById(id).value) || 0;
+          return Math.min(9, Math.max(0, v));
+        });
+        const avg = vals.reduce((a, b) => a + b, 0) / 4;
+        const rounded = Math.round(avg * 2) / 2;
+        document.getElementById("calc-raw").textContent = "Exact Average: " + avg.toFixed(2);
+        document.getElementById("calc-overall").textContent = rounded.toFixed(1);
+      }
+      ["calc-r", "calc-w", "calc-l", "calc-s"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", recalcBand);
+      });
+      recalcBand();
+    });
+  </script>
+</body>
+</html>

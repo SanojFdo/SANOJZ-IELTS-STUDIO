@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Quiz — Sanojz IELTS Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: "class" };</script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data-quiz-resources.js"></script>
+  <script src="assets/js/ui.js"></script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+  <div id="app-navbar"></div>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-6">
+    <!-- Hero -->
+    <section class="rounded-3xl bg-gradient-to-br from-violet-600 to-indigo-700 text-white p-6 sm:p-8 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold uppercase tracking-wider mb-2">
+          <span>⚡ Daily IELTS Quiz &amp; Beginner Drills</span>
+        </div>
+        <h1 class="font-display font-extrabold text-2xl sm:text-3xl">Daily Quiz Challenge</h1>
+        <p class="text-white/90 text-sm mt-1">Sharpen Reading, Writing, Listening, Speaking &amp; Vocabulary traps in 5 minutes a day.</p>
+      </div>
+      <div class="flex gap-3 shrink-0">
+        <div class="rounded-2xl bg-white/15 px-4 py-3 text-center">
+          <div class="text-[11px] uppercase font-bold text-white/80">Streak</div>
+          <div id="dq-streak" class="font-display font-extrabold text-2xl">0🔥</div>
+        </div>
+        <div class="rounded-2xl bg-white/15 px-4 py-3 text-center">
+          <div class="text-[11px] uppercase font-bold text-white/80">Today's Score</div>
+          <div id="dq-score" class="font-display font-extrabold text-2xl">0/0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mode & Filter Bar -->
+    <section class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap gap-2" id="dq-mode-btns">
+        <button data-mode="daily" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">📅 Today's 5-Question Set</button>
+        <button data-mode="beginner" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">🌱 Beginner-Friendly Only</button>
+        <button data-mode="all" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">🎯 All Questions</button>
+      </div>
+
+      <select id="dq-skill-filter" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold">
+        <option value="ALL">All Skills</option>
+        <option value="Reading">Reading</option>
+        <option value="Writing">Writing</option>
+        <option value="Listening">Listening</option>
+        <option value="Speaking">Speaking</option>
+        <option value="Vocabulary">Vocabulary</option>
+      </select>
+    </section>
+
+    <!-- Quiz Cards Container -->
+    <section id="dq-list" class="space-y-4"></section>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.IELTSUI.renderNavbar("daily-quiz");
+      window.IELTSUI.renderFooter();
+
+      const bank = window.IELTS_QUIZ_RESOURCES.dailyQuizzes || [];
+      const esc = window.IELTSUI.escapeHtml;
+      const state = {
+        mode: window.IELTSUI.isBeginnerMode() ? "beginner" : "daily",
+        skill: "ALL",
+        answered: {} // id -> { chosen, correct }
+      };
+
+      function getTodayKey() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      }
+
+      function getDailySlice() {
+        const dayNum = new Date().getDate();
+        const rotated = bank.slice(dayNum % bank.length).concat(bank.slice(0, dayNum % bank.length));
+        return rotated.slice(0, 5);
+      }
+
+      function getQuestions() {
+        let list = state.mode === "daily" ? getDailySlice() : bank.slice();
+        if (state.mode === "beginner") list = list.filter((q) => q.level === "Beginner");
+        if (state.skill !== "ALL") list = list.filter((q) => q.skill === state.skill);
+        return list;
+      }
+
+      function updateHeaderStats(visibleList) {
+        const prog = window.IELTSUI.getProgress();
+        document.getElementById("dq-streak").textContent = (prog.streak || 0) + "🔥";
+        const answeredCount = visibleList.filter((q) => state.answered[q.id]).length;
+        const rightCount = visibleList.filter((q) => state.answered[q.id] && state.answered[q.id].correct).length;
+        document.getElementById("dq-score").textContent = `${rightCount}/${answeredCount || visibleList.length}`;
+      }
+
+      function renderQuiz() {
+        const list = getQuestions();
+        updateHeaderStats(list);
+
+        document.querySelectorAll("#dq-mode-btns button").forEach((b) => {
+          const active = b.dataset.mode === state.mode;
+          b.className = active
+            ? "px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white"
+            : "px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700";
+        });
+
+        const container = document.getElementById("dq-list");
+        if (!list.length) {
+          container.innerHTML = `<div class="p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-sm text-slate-500">No questions match this filter. Try switching to All Skills.</div>`;
+          return;
+        }
+
+        container.innerHTML = list
+          .map((q, idx) => {
+            const ans = state.answered[q.id];
+            return `
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">${esc(q.skill)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${esc(q.type)}</span>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                  q.level === "Beginner"
+                    ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
+                    : "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300"
+                }">${q.level === "Beginner" ? "🌱 Beginner" : esc(q.level)}</span>
+              </div>
+
+              <div class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white whitespace-pre-line leading-relaxed">
+                ${idx + 1}. ${esc(q.question)}
+              </div>
+
+              <div class="space-y-2 pt-1">
+                ${q.options
+                  .map((opt, oIdx) => {
+                    let cls =
+                      "border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-indigo-400 text-slate-800 dark:text-slate-200";
+                    if (ans) {
+                      if (oIdx === q.answerIndex) {
+                        cls = "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 font-semibold";
+                      } else if (oIdx === ans.chosen && !ans.correct) {
+                        cls = "border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-900 dark:text-rose-200";
+                      }
+                    }
+                    return `
+                    <button data-qid="${esc(q.id)}" data-oidx="${oIdx}"
+                      class="w-full text-left px-4 py-2.5 rounded-xl border text-sm transition ${cls}">
+                      ${esc(opt)}
+                    </button>`;
+                  })
+                  .join("")}
+              </div>
+
+              ${
+                ans
+                  ? `<div class="p-3.5 rounded-xl text-sm ${
+                      ans.correct
+                        ? "bg-emerald-100 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200"
+                        : "bg-rose-100 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200"
+                    }">
+                       <strong>${ans.correct ? "✅ Correct!" : "❌ Incorrect."}</strong> ${esc(q.explanation)}
+                     </div>`
+                  : ""
+              }
+            </div>`;
+          })
+          .join("");
+
+        document.querySelectorAll("[data-qid]").forEach((btn) => {
+          btn.onclick = () => {
+            const qid = btn.dataset.qid;
+            const chosen = parseInt(btn.dataset.oidx, 10);
+            const q = bank.find((x) => x.id === qid);
+            if (!q) return;
+            const correct = chosen === q.answerIndex;
+            state.answered[qid] = { chosen, correct };
+
+            // Update daily streak once per day
+            const today = getTodayKey();
+            const prog = window.IELTSUI.getProgress();
+            if (prog.lastQuizDate !== today) {
+              prog.streak = (prog.streak || 0) + 1;
+              prog.lastQuizDate = today;
+              window.IELTSUI.saveProgress(prog);
+            }
+            renderQuiz();
+          };
+        });
+      }
+
+      document.querySelectorAll("#dq-mode-btns button").forEach((b) => {
+        b.onclick = () => {
+          state.mode = b.dataset.mode;
+          renderQuiz();
+        };
+      });
+
+      document.getElementById("dq-skill-filter").onchange = (e) => {
+        state.skill = e.target.value;
+        renderQuiz();
+      };
+
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
