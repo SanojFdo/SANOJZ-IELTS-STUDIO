@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Resources & Instructor Vault — Sanojz IELTS Studio</title>
+  <title>Resources &amp; Instructor Vault — Sanojz IELTS Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: "class" };</script>
   <link rel="stylesheet" href="assets/css/styles.css" />
@@ -16,7 +16,6 @@
   <div id="app-navbar"></div>
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-10">
-    <!-- Hero -->
     <section class="rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-8 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div>
         <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-semibold uppercase tracking-wider">📚 Resource Vault</span>
@@ -32,7 +31,6 @@
       </select>
     </section>
 
-    <!-- PDF Study Guides -->
     <section class="space-y-4">
       <h2 class="font-display font-extrabold text-xl text-slate-900 dark:text-white flex items-center gap-2">
         <span>📄</span> Printable / Downloadable PDF Cheat Sheets
@@ -40,7 +38,6 @@
       <div id="pdf-grid" class="grid md:grid-cols-2 gap-5"></div>
     </section>
 
-    <!-- Video Explanations -->
     <section class="space-y-4">
       <h2 class="font-display font-extrabold text-xl text-slate-900 dark:text-white flex items-center gap-2">
         <span>🎬</span> Full Video Explanations (With Custom YouTube Support)
@@ -48,7 +45,6 @@
       <div id="video-grid" class="grid md:grid-cols-2 gap-5"></div>
     </section>
 
-    <!-- Audio Recordings Studio -->
     <section class="space-y-4">
       <h2 class="font-display font-extrabold text-xl text-slate-900 dark:text-white flex items-center gap-2">
         <span>🎧</span> Audio Recordings &amp; Local MP3 Class Player
@@ -65,7 +61,6 @@
       <audio id="vault-local-audio-player" controls class="hidden w-full"></audio>
     </section>
 
-    <!-- Instructor Custom Resource Manager -->
     <section class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
       <div>
         <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">🎓 Instructor Studio Manager</span>
@@ -112,7 +107,6 @@
       function renderAll() {
         const bySkill = (arr) => (skillFilter === "ALL" ? arr : arr.filter((x) => x.skill === skillFilter));
 
-        // PDFs
         document.getElementById("pdf-grid").innerHTML = bySkill(res.pdfs)
           .map(
             (p) => `
@@ -132,7 +126,6 @@
           )
           .join("");
 
-        // Videos
         document.getElementById("video-grid").innerHTML = bySkill(res.videos)
           .map(
             (v) => `
@@ -152,7 +145,6 @@
           )
           .join("");
 
-        // Audio
         document.getElementById("audio-grid").innerHTML = bySkill(res.audioTracks)
           .map(
             (a) => `
@@ -175,7 +167,6 @@
           )
           .join("");
 
-        // Custom Resources
         const custom = window.IELTSUI.getCustomResources().customItems || [];
         document.getElementById("custom-res-list").innerHTML = custom.length
           ? custom
@@ -192,7 +183,6 @@
               .join("")
           : `<p class="text-xs text-slate-500">No custom instructor links added yet.</p>`;
 
-        // Bind events
         document.querySelectorAll("[data-open-pdf]").forEach((b) => {
           b.onclick = () => {
             const p = res.pdfs.find((x) => x.id === b.dataset.openPdf);

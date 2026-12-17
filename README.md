@@ -4,7 +4,7 @@ A complete, beginner-friendly, multi-page **IELTS Mastery & Teaching Portal** bu
 
 ## Quick Start
 
-1. Open `index.html` (or `access.html`) directly in Chrome/Edge/Firefox, **or** serve the folder with any static server (e.g., VS Code Live Server, Netlify, GitHub Pages, Cloudflare Pages).
+1. Open `index.html` (or `access.html`) directly in Chrome/Edge/Firefox, or serve the folder with any static server.
 2. Enter your **Default Private Key**:
    ```
    SANOJZ-IELTS-2026
@@ -12,20 +12,12 @@ A complete, beginner-friendly, multi-page **IELTS Mastery & Teaching Portal** bu
 
 ## How to Change Your Private Access Key
 
-1. Open `access.html` in your browser.
-2. Expand **"Change / Generate Your Own Private Key Hash"** at the bottom of the login card.
-3. Type your new secret key and click **Generate Hash**.
-4. Copy the generated `PRIVATE_KEY_HASH` line into `assets/js/config.js`.
+1. Open `access.html` in your browser and expand **"Change / Generate Your Own Private Key Hash"**.
+2. Type your new secret key and click **Generate Hash**.
+3. Paste the generated `PRIVATE_KEY_HASH` into `assets/js/config.js`.
 
-> **Security Note:** Because this site is 100% static HTML/CSS/JS with no Node.js backend, the Private Key gate provides client-side access gating suitable for personal/private studio links. If you deploy publicly and need server-enforced authentication later, add host-level password protection (e.g. Cloudflare Access or Netlify Password Protection) on top.
+## Highlights
 
-## Pages Included
-
-- `access.html` — Private Access Key gate + SHA-256 hash generator
-- `index.html` — Studio Dashboard, 4-Skill Matrix, Beginner 5-Step Roadmap & Overall Band Calculator
-- `reading.html` — Reading Approach, Time Management & all 11 Reading Question Types (including Matching Headings, TFNG, YNNG, MCQ, Matching Information, etc.)
-- `writing.html` — Writing Approach, Task 1 (Academic & GT) + Task 2 Essays (15 types) + Live Essay Practice Pad & Timer
-- `listening.html` — Listening Approach, Parts 1–4 Question Types + Interactive Audio Studio & Local MP3 Player
-- `speaking.html` — Speaking Parts 1–3, Cue Card 1m/2m Timers & Browser Voice Recorder
-- `daily-quiz.html` — Daily Challenge Quiz, Beginner Filter & Streak Tracker
-- `resources.html` — Printable/Downloadable PDF Cheat Sheets, Video Theater, Audio Studio & Instructor Custom Links
+- **Visual Explanations**: Inline SVG diagrams for Reading paragraph anatomy, TFNG decision trees, Writing trend curves, Process flows, Map compasses, Task 2 PEEL structure, Listening distractor timelines & maps, and Speaking Parts 1–3.
+- **Special IELTS Writing Terms Bank**: Searchable Band 7–9 vocabulary bank on `writing.html` (trend verbs, `by` vs `to` vs `at` prepositions, proportions, map/process verbs, Task 2 academic terms, GT register switches, and common traps).
+- **Daily Rotating Tasks & Quizzes (Infinite Engine)**: Built-in procedural IELTS generator (`assets/js/infinite-daily.js`) creates fresh Writing Task 1 SVG charts, Essay prompts, Speaking Cue Cards, playable Listening distractor drills, and Reading TFNG/Headings questions every single day (`YYYY-MM-DD`) forever offline, with an optional Bring-Your-Own Gemini API Key mode inside `daily-quiz.html`.

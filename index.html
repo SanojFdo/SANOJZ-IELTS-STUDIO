@@ -20,39 +20,35 @@
   <div id="app-navbar"></div>
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-10">
-    <!-- Hero Section -->
     <section class="rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-10 shadow-2xl border border-indigo-500/20 relative overflow-hidden">
       <div class="grid lg:grid-cols-12 gap-8 items-center relative z-10">
         <div class="lg:col-span-7 space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold">
-            <span>🎓 Private Instructor & Beginner Mastery Studio</span>
+            <span>🎓 Private Instructor &amp; Beginner Mastery Studio</span>
           </div>
           <h1 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-tight">
             Master All 4 IELTS Skills &amp; Every Question Type.
           </h1>
           <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
-            Built for both live IELTS classes and complete beginners. Explore step-by-step answering methods, worked examples with highlighted evidence, interactive exercises, video explanations, audio drills, daily quizzes, and printable PDF study sheets.
+            Built for both live IELTS classes and complete beginners. Includes visual diagrams, special Writing terms, step-by-step answering methods, worked examples, interactive exercises, video explanations, audio drills, daily rotating tasks, and printable PDF study sheets.
           </p>
           <div class="flex flex-wrap gap-3 pt-2">
             <a href="reading.html#matching-headings" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/30 transition">
-              Start Reading (Matching Headings) →
+              Reading: Matching Headings →
+            </a>
+            <a href="writing.html#writing-special-terms" class="px-5 py-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 font-bold text-sm transition">
+              📚 Special Writing Terms
             </a>
             <a href="daily-quiz.html" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition">
-              ⚡ Today's Daily Quiz
+              ⚡ Today's Daily Quiz &amp; Task
             </a>
-            <button onclick="IELTSUI.toggleBeginnerMode()" class="px-4 py-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-semibold text-sm transition">
-              🌱 Toggle Beginner Mode
-            </button>
           </div>
         </div>
 
-        <div class="lg:col-span-5 grid grid-cols-2 gap-3" id="dashboard-stats">
-          <!-- Populated by JS -->
-        </div>
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3" id="dashboard-stats"></div>
       </div>
     </section>
 
-    <!-- 4 Core Skills Grid -->
     <section class="space-y-4">
       <div class="flex flex-wrap items-end justify-between gap-2">
         <div>
@@ -62,14 +58,10 @@
         <span class="text-xs text-slate-500 dark:text-slate-400">Click any skill or jump straight to a specific question type</span>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-6" id="skills-grid">
-        <!-- Populated by JS -->
-      </div>
+      <div class="grid md:grid-cols-2 gap-6" id="skills-grid"></div>
     </section>
 
-    <!-- Beginner Roadmap + Band Score Calculator -->
     <section class="grid lg:grid-cols-12 gap-6">
-      <!-- Beginner 5-Step Roadmap -->
       <div class="lg:col-span-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm space-y-5">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">🌱 New to IELTS? Start Here</span>
@@ -86,15 +78,15 @@
           <a href="reading.html#matching-headings" class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 border border-slate-200 dark:border-slate-700 transition">
             <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0">2</span>
             <div>
-              <div class="font-bold text-sm text-slate-900 dark:text-white">Learn Reading Scanning &amp; Matching Headings + TFNG</div>
+              <div class="font-bold text-sm text-slate-900 dark:text-white">Learn Reading Visuals, Matching Headings &amp; TFNG</div>
               <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Stop translating every word! Use topic sentences, contrast pivots, and synonym matching.</p>
             </div>
           </a>
-          <a href="writing.html#t1-line-graph" class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 border border-slate-200 dark:border-slate-700 transition">
+          <a href="writing.html#writing-special-terms" class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 border border-slate-200 dark:border-slate-700 transition">
             <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0">3</span>
             <div>
-              <div class="font-bold text-sm text-slate-900 dark:text-white">Lock In 4-Paragraph Writing Templates (Overview + PEEL)</div>
-              <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Never lose marks for missing Task 1 Overviews or unclear Task 2 essay positions.</p>
+              <div class="font-bold text-sm text-slate-900 dark:text-white">Lock In 4-Paragraph Templates &amp; Special Writing Terms</div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Use exact trend verbs, prepositions (by/to/at), and Band 8 academic terms.</p>
             </div>
           </a>
           <a href="speaking.html#spk-p1-personal" class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 border border-slate-200 dark:border-slate-700 transition">
@@ -107,14 +99,13 @@
           <a href="daily-quiz.html" class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 border border-slate-200 dark:border-slate-700 transition">
             <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0">5</span>
             <div>
-              <div class="font-bold text-sm text-slate-900 dark:text-white">Build Your Streak with Daily Quizzes &amp; PDF Cheat Sheets</div>
+              <div class="font-bold text-sm text-slate-900 dark:text-white">Complete Daily Rotating Missions &amp; Quizzes</div>
               <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Practice 5 minutes daily to recognize IELTS traps automatically.</p>
             </div>
           </a>
         </div>
       </div>
 
-      <!-- Interactive Band Score Calculator -->
       <div class="lg:col-span-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm space-y-5">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">🧮 Score Tool</span>
@@ -165,10 +156,10 @@
       window.IELTSUI.renderFooter();
 
       const skills = [
-        { data: window.IELTS_READING_DATA, href: "reading.html", icon: "📖", color: "emerald" },
-        { data: window.IELTS_WRITING_DATA, href: "writing.html", icon: "✍️", color: "amber" },
-        { data: window.IELTS_LISTENING_DATA, href: "listening.html", icon: "🎧", color: "sky" },
-        { data: window.IELTS_SPEAKING_DATA, href: "speaking.html", icon: "🎙️", color: "rose" }
+        { data: window.IELTS_READING_DATA, href: "reading.html", icon: "📖" },
+        { data: window.IELTS_WRITING_DATA, href: "writing.html", icon: "✍️" },
+        { data: window.IELTS_LISTENING_DATA, href: "listening.html", icon: "🎧" },
+        { data: window.IELTS_SPEAKING_DATA, href: "speaking.html", icon: "🎙️" }
       ];
 
       const allTypes = skills.flatMap((s) => s.data.questionTypes);
@@ -189,12 +180,12 @@
         <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4">
           <div class="text-xs text-slate-300 font-medium">Quiz Streak</div>
           <div class="font-display font-extrabold text-3xl mt-1">${prog.streak || 0}🔥</div>
-          <div class="text-[11px] text-amber-300 mt-1">Daily practice</div>
+          <div class="text-[11px] text-amber-300 mt-1">Daily rotating tasks</div>
         </div>
         <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4">
-          <div class="text-xs text-slate-300 font-medium">PDFs &amp; Audio</div>
-          <div class="font-display font-extrabold text-3xl mt-1">${window.IELTS_QUIZ_RESOURCES.pdfs.length + window.IELTS_QUIZ_RESOURCES.audioTracks.length}+</div>
-          <div class="text-[11px] text-sky-300 mt-1">Ready in Vault</div>
+          <div class="text-xs text-slate-300 font-medium">Quiz &amp; Vault</div>
+          <div class="font-display font-extrabold text-3xl mt-1">${window.IELTS_QUIZ_RESOURCES.dailyQuizzes.length}+</div>
+          <div class="text-[11px] text-sky-300 mt-1">Drills, PDFs &amp; Audio</div>
         </div>
       `;
 
@@ -234,7 +225,6 @@
         })
         .join("");
 
-      // Band Calculator
       function recalcBand() {
         const vals = ["calc-r", "calc-w", "calc-l", "calc-s"].map((id) => {
           const v = parseFloat(document.getElementById(id).value) || 0;

@@ -3,46 +3,89 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily Quiz — Sanojz IELTS Studio</title>
+  <title>Infinite Daily Tasks &amp; Quiz — Sanojz IELTS Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: "class" };</script>
   <link rel="stylesheet" href="assets/css/styles.css" />
   <script src="assets/js/config.js"></script>
   <script src="assets/js/auth.js"></script>
   <script src="assets/js/data-quiz-resources.js"></script>
+  <script src="assets/js/infinite-daily.js"></script>
   <script src="assets/js/ui.js"></script>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
   <div id="app-navbar"></div>
 
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-6">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-8">
     <!-- Hero -->
-    <section class="rounded-3xl bg-gradient-to-br from-violet-600 to-indigo-700 text-white p-6 sm:p-8 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div>
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold uppercase tracking-wider mb-2">
-          <span>⚡ Daily IELTS Quiz &amp; Beginner Drills</span>
+    <section class="rounded-3xl bg-gradient-to-br from-violet-600 via-indigo-700 to-slate-900 text-white p-6 sm:p-8 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+      <div class="space-y-2">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold uppercase tracking-wider">
+          <span>♾️ Infinite Daily Engine • <span id="dq-date-label"></span></span>
         </div>
-        <h1 class="font-display font-extrabold text-2xl sm:text-3xl">Daily Quiz Challenge</h1>
-        <p class="text-white/90 text-sm mt-1">Sharpen Reading, Writing, Listening, Speaking &amp; Vocabulary traps in 5 minutes a day.</p>
+        <h1 class="font-display font-extrabold text-2xl sm:text-4xl">Always-New Daily Tasks &amp; Quizzes</h1>
+        <p class="text-white/90 text-sm max-w-2xl">
+          Generates brand-new Writing Task 1 charts, Essay prompts, Speaking Cue Cards, playable Listening distractor drills, and Reading TFNG/Headings questions every single day forever — works 100% offline, plus optional Live Gemini AI mode.
+        </p>
       </div>
-      <div class="flex gap-3 shrink-0">
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
         <div class="rounded-2xl bg-white/15 px-4 py-3 text-center">
           <div class="text-[11px] uppercase font-bold text-white/80">Streak</div>
           <div id="dq-streak" class="font-display font-extrabold text-2xl">0🔥</div>
         </div>
         <div class="rounded-2xl bg-white/15 px-4 py-3 text-center">
-          <div class="text-[11px] uppercase font-bold text-white/80">Today's Score</div>
+          <div class="text-[11px] uppercase font-bold text-white/80">Set Score</div>
           <div id="dq-score" class="font-display font-extrabold text-2xl">0/0</div>
         </div>
+        <button id="bonus-set-btn" class="px-4 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg transition">
+          🎲 Generate Brand-New Set
+        </button>
       </div>
     </section>
 
-    <!-- Mode & Filter Bar -->
+    <!-- Today's 3 Generated Daily Skill Tasks -->
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="font-display font-extrabold text-xl text-slate-900 dark:text-white">
+          🎯 Today's Fresh Daily Skill Tasks (<span id="set-label">Daily Set</span>)
+        </h2>
+        <span class="text-xs text-slate-500 dark:text-slate-400">Live-generated charts, prompts &amp; cue cards</span>
+      </div>
+      <div id="daily-missions-grid" class="grid lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- Optional Live AI Mode Bar -->
+    <section class="rounded-2xl bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800/60 p-4 sm:p-5">
+      <details>
+        <summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2 font-display font-bold text-sm text-indigo-600 dark:text-indigo-400">
+          <span>🤖 Optional: Enable Live Gemini AI Daily Generation (Bring Your Own API Key)</span>
+          <span id="ai-status-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Offline Infinite Engine Active</span>
+        </summary>
+        <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
+          <p class="text-xs text-slate-600 dark:text-slate-300">
+            By default, the built-in Infinite Procedural Engine generates new tasks forever with zero internet or API key. If you also want AI-authored questions using your own Google Gemini API key (stored strictly in your private browser), paste it below:
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="gemini-key-input" type="password" placeholder="Paste Gemini API key (AIza...)"
+              class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+            <button id="save-run-ai-btn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">
+              ✨ Generate Today's Set with AI
+            </button>
+            <button id="clear-ai-btn" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 text-xs font-semibold">
+              Clear Key
+            </button>
+          </div>
+          <div id="ai-msg" class="text-xs text-slate-500"></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Quiz Mode & Filter Bar -->
     <section class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap gap-2" id="dq-mode-btns">
-        <button data-mode="daily" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">📅 Today's 5-Question Set</button>
+        <button data-mode="infinite" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">♾️ Today's Live Generated Quiz (5)</button>
         <button data-mode="beginner" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">🌱 Beginner-Friendly Only</button>
-        <button data-mode="all" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">🎯 All Questions</button>
+        <button data-mode="archive" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">📚 Curated Bank + Custom</button>
       </div>
 
       <select id="dq-skill-filter" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold">
@@ -55,8 +98,41 @@
       </select>
     </section>
 
-    <!-- Quiz Cards Container -->
+    <!-- Quiz Cards -->
     <section id="dq-list" class="space-y-4"></section>
+
+    <!-- Custom Question Form -->
+    <section class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
+      <details>
+        <summary class="cursor-pointer font-display font-bold text-sm text-indigo-600 dark:text-indigo-400">
+          🎓 Add Your Own Custom Daily Question to Archive
+        </summary>
+        <form id="add-dq-form" class="grid sm:grid-cols-2 gap-3 mt-3">
+          <select id="adq-skill" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+            <option value="Reading">Reading</option>
+            <option value="Writing">Writing</option>
+            <option value="Listening">Listening</option>
+            <option value="Speaking">Speaking</option>
+            <option value="Vocabulary">Vocabulary</option>
+          </select>
+          <select id="adq-level" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+            <option value="Beginner">Beginner</option>
+            <option value="Standard">Standard</option>
+          </select>
+          <textarea id="adq-q" required rows="2" placeholder="Question prompt..." class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs"></textarea>
+          <input id="adq-o0" required type="text" placeholder="Option A" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+          <input id="adq-o1" required type="text" placeholder="Option B" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+          <input id="adq-o2" required type="text" placeholder="Option C" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+          <select id="adq-ans" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+            <option value="0">Correct: Option A</option>
+            <option value="1">Correct: Option B</option>
+            <option value="2">Correct: Option C</option>
+          </select>
+          <input id="adq-exp" required type="text" placeholder="Short explanation..." class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+          <button type="submit" class="sm:col-span-2 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">+ Save Question</button>
+        </form>
+      </details>
+    </section>
   </main>
 
   <div id="app-footer"></div>
@@ -66,43 +142,112 @@
       window.IELTSUI.renderNavbar("daily-quiz");
       window.IELTSUI.renderFooter();
 
-      const bank = window.IELTS_QUIZ_RESOURCES.dailyQuizzes || [];
+      const CUSTOM_Q_KEY = "sanojz_ielts_custom_quiz_v1";
+      const AI_KEY_STORAGE = "sanojz_ielts_gemini_key_v1";
+      const AI_CACHE_KEY = "sanojz_ielts_ai_daily_cache_v1";
       const esc = window.IELTSUI.escapeHtml;
-      const state = {
-        mode: window.IELTSUI.isBeginnerMode() ? "beginner" : "daily",
-        skill: "ALL",
-        answered: {} // id -> { chosen, correct }
-      };
 
       function getTodayKey() {
         const d = new Date();
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
       }
 
-      function getDailySlice() {
-        const dayNum = new Date().getDate();
-        const rotated = bank.slice(dayNum % bank.length).concat(bank.slice(0, dayNum % bank.length));
-        return rotated.slice(0, 5);
+      const todayKey = getTodayKey();
+      document.getElementById("dq-date-label").textContent = todayKey;
+
+      function getCustomQuestions() {
+        try { return JSON.parse(localStorage.getItem(CUSTOM_Q_KEY)) || []; } catch (_) { return []; }
       }
 
-      function getQuestions() {
-        let list = state.mode === "daily" ? getDailySlice() : bank.slice();
-        if (state.mode === "beginner") list = list.filter((q) => q.level === "Beginner");
+      function getAiCache() {
+        try {
+          const c = JSON.parse(localStorage.getItem(AI_CACHE_KEY));
+          return c && c.date === todayKey ? c : null;
+        } catch (_) { return null; }
+      }
+
+      const state = {
+        bonusIndex: 0,
+        mode: window.IELTSUI.isBeginnerMode() ? "beginner" : "infinite",
+        skill: "ALL",
+        answered: {},
+        useAiCache: Boolean(getAiCache())
+      };
+
+      const savedKey = localStorage.getItem(AI_KEY_STORAGE) || "";
+      if (savedKey) document.getElementById("gemini-key-input").value = savedKey;
+
+      function getLiveMissions() {
+        const base = window.IELTSInfiniteDaily.generateDailyMissions(todayKey, state.bonusIndex);
+        const ai = state.useAiCache ? getAiCache() : null;
+        if (ai && ai.mission && state.bonusIndex === 0) {
+          return [
+            {
+              id: "ai-mission-" + todayKey,
+              skill: ai.mission.skill || "AI Daily",
+              badge: "✨ Gemini AI Generated",
+              title: ai.mission.title,
+              prompt: ai.mission.prompt,
+              actionLabel: "Practice Now →",
+              actionHref: (ai.mission.skill || "").toLowerCase().includes("writing") ? "writing.html" : (ai.mission.skill || "").toLowerCase().includes("speaking") ? "speaking.html" : "reading.html"
+            },
+            ...base.slice(0, 2)
+          ];
+        }
+        return base;
+      }
+
+      function getLiveQuizQuestions() {
+        const ai = state.useAiCache ? getAiCache() : null;
+        const infSet = ai && state.bonusIndex === 0 ? ai.questions : window.IELTSInfiniteDaily.generateDailyQuizSet(todayKey, state.bonusIndex);
+        const archive = (window.IELTS_QUIZ_RESOURCES.dailyQuizzes || []).concat(getCustomQuestions());
+
+        let list = state.mode === "archive" ? archive : state.mode === "beginner" ? infSet.concat(archive).filter((q) => q.level === "Beginner") : infSet;
         if (state.skill !== "ALL") list = list.filter((q) => q.skill === state.skill);
         return list;
       }
 
-      function updateHeaderStats(visibleList) {
-        const prog = window.IELTSUI.getProgress();
-        document.getElementById("dq-streak").textContent = (prog.streak || 0) + "🔥";
-        const answeredCount = visibleList.filter((q) => state.answered[q.id]).length;
-        const rightCount = visibleList.filter((q) => state.answered[q.id] && state.answered[q.id].correct).length;
-        document.getElementById("dq-score").textContent = `${rightCount}/${answeredCount || visibleList.length}`;
+      function renderMissions() {
+        const missions = getLiveMissions();
+        document.getElementById("set-label").textContent =
+          state.bonusIndex > 0 ? `Bonus Set #${state.bonusIndex}` : state.useAiCache && getAiCache() ? "AI + Live Set" : `Daily Set (${todayKey})`;
+
+        document.getElementById("daily-missions-grid").innerHTML = missions
+          .map(
+            (m) => `
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">${esc(m.skill)}</span>
+                <span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">${esc(m.badge)}</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">${esc(m.title)}</h3>
+              ${m.visualSvg ? `<div class="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-2 text-slate-800 dark:text-slate-200">${m.visualSvg}</div>` : ""}
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${esc(m.prompt)}</p>
+            </div>
+            <a href="${esc(m.actionHref)}" class="inline-flex items-center justify-center w-full py-2 rounded-xl bg-slate-900 dark:bg-indigo-600 hover:bg-indigo-600 text-white text-xs font-bold transition">
+              ${esc(m.actionLabel)}
+            </a>
+          </div>`
+          )
+          .join("");
       }
 
       function renderQuiz() {
-        const list = getQuestions();
-        updateHeaderStats(list);
+        const list = getLiveQuizQuestions();
+        const prog = window.IELTSUI.getProgress();
+        document.getElementById("dq-streak").textContent = (prog.streak || 0) + "🔥";
+        const answeredCount = list.filter((q) => state.answered[q.id]).length;
+        const rightCount = list.filter((q) => state.answered[q.id] && state.answered[q.id].correct).length;
+        document.getElementById("dq-score").textContent = `${rightCount}/${answeredCount || list.length}`;
+
+        const aiBadge = document.getElementById("ai-status-badge");
+        if (state.useAiCache && getAiCache()) {
+          aiBadge.textContent = "✨ Gemini AI Set Loaded";
+          aiBadge.className = "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300";
+        } else {
+          aiBadge.textContent = "♾️ Offline Infinite Engine Active";
+        }
 
         document.querySelectorAll("#dq-mode-btns button").forEach((b) => {
           const active = b.dataset.mode === state.mode;
@@ -113,7 +258,7 @@
 
         const container = document.getElementById("dq-list");
         if (!list.length) {
-          container.innerHTML = `<div class="p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-sm text-slate-500">No questions match this filter. Try switching to All Skills.</div>`;
+          container.innerHTML = `<div class="p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-sm text-slate-500">No questions match this filter. Try All Skills.</div>`;
           return;
         }
 
@@ -133,6 +278,24 @@
                     : "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300"
                 }">${q.level === "Beginner" ? "🌱 Beginner" : esc(q.level)}</span>
               </div>
+
+              ${
+                q.audioScript
+                  ? `<div class="p-3 rounded-xl bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
+                       <span class="text-xs font-semibold text-sky-300">🎧 Playable Generated Listening Track</span>
+                       <div class="flex items-center gap-2">
+                         <button type="button" data-audio-btn="dq-aud-${esc(q.id)}" data-play-dq="${esc(q.id)}"
+                           class="px-3.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold">
+                           ▶ Play Audio
+                         </button>
+                       </div>
+                       <details class="w-full text-xs text-slate-300">
+                         <summary class="cursor-pointer text-sky-300">Show Audio Transcript</summary>
+                         <p class="mt-1.5 leading-relaxed">${esc(q.audioScript)}</p>
+                       </details>
+                     </div>`
+                  : ""
+              }
 
               <div class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white whitespace-pre-line leading-relaxed">
                 ${idx + 1}. ${esc(q.question)}
@@ -174,27 +337,75 @@
           })
           .join("");
 
+        document.querySelectorAll("[data-play-dq]").forEach((btn) => {
+          btn.onclick = () => {
+            const q = list.find((x) => x.id === btn.dataset.playDq);
+            if (q && q.audioScript) window.IELTSUI.playAudioScript("dq-aud-" + q.id, q.audioScript, btn);
+          };
+        });
+
         document.querySelectorAll("[data-qid]").forEach((btn) => {
           btn.onclick = () => {
             const qid = btn.dataset.qid;
             const chosen = parseInt(btn.dataset.oidx, 10);
-            const q = bank.find((x) => x.id === qid);
+            const q = list.find((x) => x.id === qid);
             if (!q) return;
-            const correct = chosen === q.answerIndex;
-            state.answered[qid] = { chosen, correct };
+            state.answered[qid] = { chosen, correct: chosen === q.answerIndex };
 
-            // Update daily streak once per day
-            const today = getTodayKey();
-            const prog = window.IELTSUI.getProgress();
-            if (prog.lastQuizDate !== today) {
-              prog.streak = (prog.streak || 0) + 1;
-              prog.lastQuizDate = today;
-              window.IELTSUI.saveProgress(prog);
+            const p = window.IELTSUI.getProgress();
+            if (p.lastQuizDate !== todayKey) {
+              p.streak = (p.streak || 0) + 1;
+              p.lastQuizDate = todayKey;
+              window.IELTSUI.saveProgress(p);
             }
             renderQuiz();
           };
         });
       }
+
+      document.getElementById("bonus-set-btn").onclick = () => {
+        window.IELTSUI.stopAudio();
+        state.bonusIndex++;
+        state.useAiCache = false;
+        state.mode = "infinite";
+        state.answered = {};
+        renderMissions();
+        renderQuiz();
+      };
+
+      document.getElementById("save-run-ai-btn").onclick = async () => {
+        const key = document.getElementById("gemini-key-input").value.trim();
+        const msg = document.getElementById("ai-msg");
+        if (!key) {
+          msg.textContent = "Please paste your Gemini API key first.";
+          return;
+        }
+        localStorage.setItem(AI_KEY_STORAGE, key);
+        msg.textContent = "Generating brand-new IELTS set with Gemini AI...";
+        try {
+          const pack = await window.IELTSInfiniteDaily.generateWithGemini(key, todayKey + "-" + Date.now());
+          localStorage.setItem(AI_CACHE_KEY, JSON.stringify({ date: todayKey, ...pack }));
+          state.bonusIndex = 0;
+          state.useAiCache = true;
+          state.mode = "infinite";
+          state.answered = {};
+          msg.textContent = "✅ Fresh AI Daily Set generated and cached!";
+          renderMissions();
+          renderQuiz();
+        } catch (err) {
+          msg.textContent = "❌ Could not reach Gemini API (" + err.message + "). Offline Infinite Engine remains active!";
+        }
+      };
+
+      document.getElementById("clear-ai-btn").onclick = () => {
+        localStorage.removeItem(AI_KEY_STORAGE);
+        localStorage.removeItem(AI_CACHE_KEY);
+        document.getElementById("gemini-key-input").value = "";
+        state.useAiCache = false;
+        document.getElementById("ai-msg").textContent = "API key cleared. Using Offline Infinite Engine.";
+        renderMissions();
+        renderQuiz();
+      };
 
       document.querySelectorAll("#dq-mode-btns button").forEach((b) => {
         b.onclick = () => {
@@ -208,6 +419,30 @@
         renderQuiz();
       };
 
+      document.getElementById("add-dq-form").onsubmit = (e) => {
+        e.preventDefault();
+        const existing = getCustomQuestions();
+        existing.push({
+          id: "cq-" + Date.now(),
+          skill: document.getElementById("adq-skill").value,
+          level: document.getElementById("adq-level").value,
+          type: "Instructor Custom",
+          question: document.getElementById("adq-q").value.trim(),
+          options: [
+            document.getElementById("adq-o0").value.trim(),
+            document.getElementById("adq-o1").value.trim(),
+            document.getElementById("adq-o2").value.trim()
+          ],
+          answerIndex: parseInt(document.getElementById("adq-ans").value, 10),
+          explanation: document.getElementById("adq-exp").value.trim()
+        });
+        localStorage.setItem(CUSTOM_Q_KEY, JSON.stringify(existing));
+        e.target.reset();
+        state.mode = "archive";
+        renderQuiz();
+      };
+
+      renderMissions();
       renderQuiz();
     });
   </script>
